@@ -111,6 +111,12 @@ in
         pruneTags = true;
         all = true;
       };
+      # personal repos: the keychain login for github.com belongs to the work account,
+      # so reset helpers and fetch the hyousi token from gh instead
+      credential."https://github.com/hyousi".helper = [
+        ""
+        "!f() { test \"$1\" = get && echo username=hyousi && echo \"password=$(${unstablePkgs.gh}/bin/gh auth token --user hyousi)\"; }; f"
+      ];
       help.autocorrect = "prompt";
       commit.verbose = true;
       rerere = {
