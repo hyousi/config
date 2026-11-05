@@ -3,6 +3,7 @@
   lib,
   pwnvim,
   devbox,
+  pi,
   unstablePkgs,
   hostname,
   config,
@@ -40,6 +41,7 @@ in
     less # for pager
     pwnvim.packages."aarch64-darwin".default # for vim
     devbox.packages."aarch64-darwin".default # for devbox
+    pi.packages."aarch64-darwin".default # pi coding agent (replaces Homebrew pi-coding-agent)
     nodejs # current active LTS
     glow # markdown renderer
     caddy # web server / reverse proxy

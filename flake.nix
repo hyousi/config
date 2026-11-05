@@ -22,6 +22,9 @@
 
     # Devbox
     devbox.url = "github:jetify-com/devbox/latest";
+
+    # Pi coding agent (earendil-works/pi), installed via nix instead of Homebrew
+    pi.url = "github:earendil-works/pi";
   };
   outputs =
     {
@@ -31,6 +34,7 @@
       darwin,
       pwnvim,
       devbox,
+      pi,
       ...
     }:
     let
@@ -51,7 +55,7 @@
               useGlobalPkgs = true;
               useUserPackages = true;
               extraSpecialArgs = {
-                inherit pwnvim devbox hostname;
+                inherit pwnvim devbox pi hostname;
                 unstablePkgs = import nixpkgs-unstable { inherit system; };
               };
               users.zedang = import ./modules/home-manager;
