@@ -18,10 +18,8 @@ in
     onActivation = {
       autoUpdate = false;
       upgrade = false;
-      # nix-darwin 25.05 emits deprecated `brew bundle --cleanup`; use
-      # `--force-cleanup` directly until the darwin input is bumped.
-      cleanup = "none";
-      extraFlags = [ "--force-cleanup" ];
+      # master passes --force-cleanup itself when this is uninstall/zap.
+      cleanup = "uninstall";
     };
     global.brewfile = true;
     masApps = { };

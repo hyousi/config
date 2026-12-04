@@ -3,18 +3,15 @@
   inputs = {
     # Where we get most of our software. Giant mono repo with recipes
     # called derivations that say how to build software.
-    # Pinned to the 25.05 stable channel; bump together with home-manager and darwin below.
-    nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-25.05-darwin";
-
-    # Pull selected fast-moving packages without moving the whole system off stable.
-    nixpkgs-unstable.url = "github:nixos/nixpkgs/nixpkgs-unstable";
+    # Darwin unstable channel. Bump home-manager and darwin together (both master).
+    nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-unstable";
 
     # Manages configs links things into your home directory
-    home-manager.url = "github:nix-community/home-manager/release-25.05";
+    home-manager.url = "github:nix-community/home-manager/master";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
     # Controls system level software and settings including fonts
-    darwin.url = "github:nix-darwin/nix-darwin/nix-darwin-25.05";
+    darwin.url = "github:nix-darwin/nix-darwin/master";
     darwin.inputs.nixpkgs.follows = "nixpkgs";
 
     # Tricked out nvim
@@ -29,7 +26,6 @@
   outputs =
     {
       nixpkgs,
-      nixpkgs-unstable,
       home-manager,
       darwin,
       pwnvim,
@@ -56,7 +52,6 @@
               useUserPackages = true;
               extraSpecialArgs = {
                 inherit pwnvim devbox pi hostname;
-                unstablePkgs = import nixpkgs-unstable { inherit system; };
               };
               users.zedang = import ./modules/home-manager;
             };

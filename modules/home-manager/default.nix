@@ -4,7 +4,6 @@
   pwnvim,
   devbox,
   pi,
-  unstablePkgs,
   hostname,
   config,
   ...
@@ -48,13 +47,8 @@ in
     rclone # sync local media to cloud storage over WebDAV
     rstat # progress TUI for the rclone job above
     rsync189 # rclone copy preset: local dir -> 189 via OpenList WebDAV
-  ] ++ [
-    # unstable: stable 25.05 ships gh 2.72.0 which queries deprecated projectCards
-    unstablePkgs.gh
-    # https://github.com/NixOS/nixfmt — home.packages = [ pkgs.nixfmt ].
-    # stable 25.05's pkgs.nixfmt is still the deprecated classic 0.6.0;
-    # the official formatter is pkgs.nixfmt on unstable.
-    unstablePkgs.nixfmt
+    gh
+    nixfmt # https://github.com/NixOS/nixfmt — pkgs.nixfmt, not nixfmt-classic
   ];
 
   home.sessionVariables = {
@@ -64,8 +58,7 @@ in
 
   programs.aerospace = {
     enable = true;
-    package = unstablePkgs.aerospace;
-    userSettings = lib.importTOML ./dotfiles/aerospace.toml;
+    settings = lib.importTOML ./dotfiles/aerospace.toml;
   };
 
   programs.bat = {
@@ -91,9 +84,9 @@ in
         path = "~/Developer/hobby/.gitconfig";
       }
     ];
-    userName = "hyousi";
-    userEmail = "t0iiz@outlook.com";
-    extraConfig = {
+    settings = {
+      user.name = "hyousi";
+      user.email = "t0iiz@outlook.com";
       column.ui = "auto";
       branch = {
         sort = "-committerdate";
@@ -121,7 +114,7 @@ in
       # so reset helpers and fetch the hyousi token from gh instead
       credential."https://github.com/hyousi".helper = [
         ""
-        "!f() { test \"$1\" = get && echo username=hyousi && echo \"password=$(${unstablePkgs.gh}/bin/gh auth token --user hyousi)\"; }; f"
+        "!f() { test \"$1\" = get && echo username=hyousi && echo \"password=$(${pkgs.gh}/bin/gh auth token --user hyousi)\"; }; f"
       ];
       help.autocorrect = "prompt";
       commit.verbose = true;
@@ -158,7 +151,7 @@ in
   };
   programs.zsh = {
     enable = true;
-    dotDir = ".config/zsh";
+    dotDir = "${config.home.homeDirectory}/.config/zsh";
     initContent = lib.concatStringsSep "\n" [
       (builtins.readFile ./dotfiles/zsh/env.zsh)
       (builtins.readFile ./dotfiles/zsh/sudo-widget.zsh)
