@@ -51,6 +51,10 @@ in
   ] ++ [
     # unstable: stable 25.05 ships gh 2.72.0 which queries deprecated projectCards
     unstablePkgs.gh
+    # https://github.com/NixOS/nixfmt — home.packages = [ pkgs.nixfmt ].
+    # stable 25.05's pkgs.nixfmt is still the deprecated classic 0.6.0;
+    # the official formatter is pkgs.nixfmt on unstable.
+    unstablePkgs.nixfmt
   ];
 
   home.sessionVariables = {

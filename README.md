@@ -53,7 +53,7 @@ modules/
 | --- | --- |
 | Apply config changes | `nixswitch` |
 | Update inputs + apply | `nixup` |
-| Format nix files | `nixfmt **/*.nix` |
+| Format a nix file | `nixfmt path/to/file.nix` |
 | Free old generations | `nix-collect-garbage -d` |
 
 `nixswitch` 在构建时已绑定 `host.nix` 中的主机名，日常无需再指定 flake 属性。

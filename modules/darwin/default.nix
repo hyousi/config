@@ -20,7 +20,6 @@ in
     ];
     systemPackages = [
       pkgs.coreutils
-      pkgs.nixfmt-classic
       pkgs.nixd
     ];
     pathsToLink = [ "/Applications" ];
