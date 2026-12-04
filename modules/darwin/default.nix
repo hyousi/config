@@ -29,7 +29,8 @@ in
       "nix-command"
       "flakes"
     ];
-    sandbox = false;
+    # Unsandboxed builds can read ~/.ssh and gh tokens.
+    sandbox = true;
     substituters = lib.mkForce [
       "https://cache.nixos.org/"
       "https://mirrors.tuna.tsinghua.edu.cn/nix-channels/store"

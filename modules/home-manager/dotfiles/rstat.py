@@ -256,14 +256,20 @@ def draw(ui, stats, rc, hist, interval, bwlimit, last_poll):
 
 
 def parse_rate(value):
-    """'10M' / '1k' / 'off' → bytes/s or None."""
+    """'10M' / '1k' / 'off' → bytes/s or None. Unknown text is off."""
     value = str(value).strip()
     if value in ("off", "0", ""):
         return None
     mult = {"k": 1024, "M": 1024**2, "G": 1024**3}
-    if value[-1] in mult:
-        return int(float(value[:-1]) * mult[value[-1]])
-    return int(value)
+    try:
+        if value[-1] in mult:
+            return int(float(value[:-1]) * mult[value[-1]])
+        return int(value)
+    except ValueError:
+        return None
+
+
+assert parse_rate("—") is None and parse_rate("10M:off") is None and parse_rate("10M") == 10 * 1024**2
 
 
 def run(stdscr, args):

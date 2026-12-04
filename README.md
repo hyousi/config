@@ -67,6 +67,6 @@ clone → 改 `host.nix` → 首次 `darwin-rebuild switch` → 完成。无需�
 - New files must be `git add`-ed before `nixswitch` — flakes only see
   git-tracked files, so untracked files cause "No such file" build errors.
 - `host.nix` 必须被 git 跟踪（flake 限制）；用 `skip-worktree` 保留各设备本地值。
-- Homebrew casks/brews 在 `modules/darwin/default.nix`。
+- Homebrew casks/brews 在 `modules/darwin/brew.nix`。
 - Per-project dev environments use `devbox` (`devbox.json` in the project).
   No `devbox global` state — global tools belong in `home.packages`.
