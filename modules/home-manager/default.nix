@@ -59,6 +59,9 @@ in
 
   programs.aerospace = {
     enable = true;
+    # launchd agent 从 ${package}/Applications/AeroSpace.app 启动：路径跟着 profile
+    # 自动更新，且必须从 .app bundle 内启动才能拿到 TCC 辅助功能授权。
+    launchd.enable = true;
     settings = lib.importTOML ./dotfiles/aerospace.toml;
   };
 
