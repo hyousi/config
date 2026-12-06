@@ -7,7 +7,7 @@ default:
     @just --list
 
 # apply config changes to this machine
-switch:
+switch: check
     sudo darwin-rebuild switch --flake .#{{host}}
 
 # update flake inputs, then apply
@@ -16,14 +16,30 @@ up:
     just switch
 
 # build the config without activating it
-build:
+build: check
     darwin-rebuild build --flake .#{{host}}
 
 # format every git-tracked nix file
 fmt:
     nixfmt $(git ls-files '*.nix')
 
+# verify invariants flakes enforce silently at build time
+check:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    git ls-files --error-unmatch host.nix >/dev/null \
+      || { echo "FAIL host.nix is not git-tracked (flakes only see tracked files)"; exit 1; }
+    while IFS= read -r f; do
+      git ls-files --error-unmatch "$f" >/dev/null 2>&1 \
+        || { echo "FAIL untracked nix file: $f (flakes only see tracked files; git add it)"; exit 1; }
+    done < <(find . -path ./.git -prune -o -path ./result -prune -o -name '*.nix' -print | sed 's|^\./||')
+    [ -n "$(nix eval --impure --raw --expr 'import ./host.nix')" ] \
+      || { echo "FAIL host.nix must evaluate to a non-empty hostname string"; exit 1; }
+    nixfmt --check $(git ls-files '*.nix')
+    echo "ok: host tracked, all nix files tracked, hostname set, formatted"
+
 # first-time activation on a fresh machine (before darwin-rebuild exists)
+# no check dependency: nixfmt is not installed yet at this point
 install:
     sudo nix --extra-experimental-features 'nix-command flakes' run nix-darwin -- switch --flake .#{{host}}
 
