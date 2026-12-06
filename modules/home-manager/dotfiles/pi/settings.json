@@ -1,0 +1,19 @@
+{
+  "theme": "dark",
+  "defaultProvider": "magpie",
+  "defaultModel": "deepseek/deepseek-flash",
+  "defaultThinkingLevel": "low",
+  "packages": [
+    "npm:pi-background-tasks",
+    "npm:pi-web-access",
+    "npm:pi-magpie",
+    "npm:pi-clear",
+    "npm:pi-rewind",
+    "npm:pi-subagents",
+    "npm:pi-vim",
+    "npm:pi-btw",
+    "npm:pi-markdown-preview",
+    "npm:pi-md-render",
+    "npm:@dietrichgebert/ponytail"
+  ]
+}

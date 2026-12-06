@@ -204,11 +204,21 @@ in
 
   home.file = {
     ".inputrc".source = ./dotfiles/inputrc;
+    ".pi/agent/extensions/footer.ts".source = ./dotfiles/pi/footer.ts;
     "Library/Application Support/Cursor/User/keybindings.json" = {
       source = ./dotfiles/cursor/keybindings.json;
       force = true;
     };
   };
+
+  # settings.json is copied, not symlinked: pi rewrites it at runtime (theme,
+  # model, installed packages) and a read-only store symlink would make those
+  # writes fail. Copying on switch makes this repo the source of truth, so
+  # TUI changes are reverted by the next `just switch` unless committed here.
+  home.activation.piSettings = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    run mkdir -p "$HOME/.pi/agent"
+    run cp ${./dotfiles/pi/settings.json} "$HOME/.pi/agent/settings.json"
+  '';
 
   # otty manages its own config.toml at runtime (theme/font changes made in
   # the GUI get written back to this file), so we only seed it once instead
