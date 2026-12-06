@@ -10,9 +10,8 @@ in
   environment.systemPath = [ "/opt/homebrew/bin" ];
   environment.variables = homebrewMirror;
   environment.etc."homebrew/brew.env".text =
-    lib.concatStringsSep "\n" (
-      lib.mapAttrsToList (name: value: "${name}=${value}") homebrewMirror
-    ) + "\n";
+    lib.concatStringsSep "\n" (lib.mapAttrsToList (name: value: "${name}=${value}") homebrewMirror)
+    + "\n";
   homebrew = {
     enable = true;
     onActivation = {
@@ -33,6 +32,7 @@ in
       "raycast"
       "orbstack"
       "logi-options+"
+      "mos"
       "mono-mdk"
       "obsidian"
       "otty"

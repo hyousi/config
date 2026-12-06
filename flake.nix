@@ -51,7 +51,12 @@
               useGlobalPkgs = true;
               useUserPackages = true;
               extraSpecialArgs = {
-                inherit pwnvim devbox pi hostname;
+                inherit
+                  pwnvim
+                  devbox
+                  pi
+                  hostname
+                  ;
               };
               users.zedang = import ./modules/home-manager;
             };
