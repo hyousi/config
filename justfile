@@ -10,9 +10,11 @@ default:
 switch: check
     sudo darwin-rebuild switch --flake .#{{host}}
 
+# github's anonymous API rate limit is easy to hit (HTTP 403); `gh auth token`
+# authenticates the lookups without storing the token anywhere.
 # update flake inputs, then apply
 up:
-    nix flake update
+    nix flake update --option access-tokens "github.com=$(gh auth token)"
     just switch
 
 # build the config without activating it
