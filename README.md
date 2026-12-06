@@ -10,6 +10,7 @@ and [home-manager](https://github.com/nix-community/home-manager).
 
 ```
 host.nix                        # ★ 每台设备 clone 后改这里（唯一本地差异）
+justfile                        # 常用操作：just switch / up / fmt / gc
 flake.nix                       # 读取 host.nix，设置 hostname 并 build 本机配置
 modules/
   darwin/default.nix            # 系统配置
@@ -51,10 +52,12 @@ modules/
 
 | Goal | Command |
 | --- | --- |
-| Apply config changes | `nixswitch` |
-| Update inputs + apply | `nixup` |
-| Format a nix file | `nixfmt path/to/file.nix` |
-| Free old generations | `nix-collect-garbage -d` |
+| Apply config changes | `just switch`（或 `nixswitch`） |
+| Update inputs + apply | `just up`（或 `nixup`） |
+| Build without activating | `just build` |
+| Format all nix files | `just fmt` |
+| List all recipes | `just` |
+| Free old generations | `just gc` |
 
 `nixswitch` 在构建时已绑定 `host.nix` 中的主机名，日常无需再指定 flake 属性。
 

@@ -49,6 +49,7 @@ in
     rsync189 # rclone copy preset: local dir -> 189 via OpenList WebDAV
     gh
     nixfmt # https://github.com/NixOS/nixfmt — pkgs.nixfmt, not nixfmt-classic
+    just # task runner for the repo's justfile
   ];
 
   home.sessionVariables = {
