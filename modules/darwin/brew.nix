@@ -2,7 +2,11 @@
 let
   homebrewMirror = {
     HOMEBREW_API_DOMAIN = "https://mirrors.tuna.tsinghua.edu.cn/homebrew-bottles/api";
-    HOMEBREW_BOTTLE_DOMAIN = "https://mirrors.tuna.tsinghua.edu.cn/homebrew-bottles";
+    # Bottles are fetched through Homebrew's per-bottle OCI manifest on ghcr.io;
+    # HOMEBREW_BOTTLE_DOMAIN's flat-file layout cannot serve that (tuna 404s the
+    # manifest, which Homebrew reports as a bogus ENOENT rename), so proxy the
+    # registry instead. ustc mirrors the full ghcr OCI layout.
+    HOMEBREW_ARTIFACT_DOMAIN = "https://mirrors.ustc.edu.cn/homebrew-bottles";
     # Do not mirror brew.git — tuna snapshot lags and breaks new cask DSL (e.g. command_wrapper).
   };
 in
@@ -26,7 +30,7 @@ in
       "betterdisplay"
       "cleanshot"
       "pixelsnap"
-      "cursor"
+      "grok-build-app"
       "cursor-cli"
       "jordanbaird-ice"
       "raycast"
@@ -42,6 +46,7 @@ in
       "trippy"
       "cloudflared"
       "mole"
+      "pinentry-mac"
     ];
   };
 }
