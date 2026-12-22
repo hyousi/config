@@ -25,6 +25,13 @@ let
     ];
     text = builtins.readFile ./dotfiles/rsync189.sh;
   };
+  # Rex only ships the CLI inside its app bundle; expose it on PATH.
+  rex = pkgs.writeShellApplication {
+    name = "rex";
+    text = ''
+      exec "$HOME/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS/rex" "$@"
+    '';
+  };
 in
 {
   imports = [ lazyvim.homeManagerModules.default ];
@@ -50,6 +57,7 @@ in
     gh
     nixfmt # https://github.com/NixOS/nixfmt — pkgs.nixfmt, not nixfmt-classic
     just # task runner for the repo's justfile
+    rex # CLI for the Rex app, wrapped from its app bundle
   ];
 
   home.sessionVariables = {
