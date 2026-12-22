@@ -1,7 +1,7 @@
 {
   pkgs,
   lib,
-  pwnvim,
+  lazyvim,
   devbox,
   pi,
   hostname,
@@ -27,6 +27,7 @@ let
   };
 in
 {
+  imports = [ lazyvim.homeManagerModules.default ];
   # home-manager manages user-level programs and configuration
   # home.homeDirectory 由 nix-darwin 的 users.users.<name>.home 自动提供
   # Don't change this when you change package input. Leave it alone.
@@ -38,7 +39,6 @@ in
     hyperfine
     curl # for downloading files
     less # for pager
-    pwnvim.packages."aarch64-darwin".default # for vim
     devbox.packages."aarch64-darwin".default # for devbox
     pi.packages."aarch64-darwin".default # pi coding agent (replaces Homebrew pi-coding-agent)
     nodejs # current active LTS
@@ -55,6 +55,42 @@ in
   home.sessionVariables = {
     PAGER = "less";
     EDITOR = "nvim";
+  };
+
+  programs.lazyvim = {
+    enable = true;
+    plugins = {
+      neo-tree = ''
+        return {
+          "nvim-neo-tree/neo-tree.nvim",
+          opts = {
+            filesystem = {
+              filtered_items = {
+                hide_dotfiles = false,
+              },
+            },
+          },
+        }
+      '';
+    };
+    extras = {
+      editor.neo-tree.enable = true;
+      lang.nix = {
+        enable = true;
+        installDependencies = true;
+      };
+      lang.rust = {
+        enable = true;
+        installDependencies = true;
+        installRuntimeDependencies = true;
+      };
+      lang.typescript = {
+        enable = true;
+        installDependencies = true;
+      };
+      lang.svelte.enable = true;
+      lang.markdown.enable = true;
+    };
   };
 
   programs.aerospace = {

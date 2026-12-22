@@ -14,8 +14,9 @@
     darwin.url = "github:nix-darwin/nix-darwin/master";
     darwin.inputs.nixpkgs.follows = "nixpkgs";
 
-    # Tricked out nvim
-    pwnvim.url = "github:zmre/pwnvim";
+    # LazyVim, built and version-locked through Nix
+    lazyvim.url = "github:pfassina/lazyvim-nix";
+    lazyvim.inputs.nixpkgs.follows = "nixpkgs";
 
     # Devbox
     devbox.url = "github:jetify-com/devbox/latest";
@@ -28,7 +29,7 @@
       nixpkgs,
       home-manager,
       darwin,
-      pwnvim,
+      lazyvim,
       devbox,
       pi,
       ...
@@ -52,7 +53,7 @@
               useUserPackages = true;
               extraSpecialArgs = {
                 inherit
-                  pwnvim
+                  lazyvim
                   devbox
                   pi
                   hostname
