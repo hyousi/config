@@ -57,6 +57,7 @@ in
     gh
     nixfmt # https://github.com/NixOS/nixfmt — pkgs.nixfmt, not nixfmt-classic
     just # task runner for the repo's justfile
+    lazygit # terminal UI for git
     rex # CLI for the Rex app, wrapped from its app bundle
   ];
 
