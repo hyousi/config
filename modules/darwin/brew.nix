@@ -29,6 +29,7 @@ in
     casks = [
       "betterdisplay"
       "cleanshot"
+      "claude-code"
       "pixelsnap"
       "grok-build-app"
       "cursor-cli"
@@ -41,6 +42,7 @@ in
       "obsidian"
       "otty"
       "sonarqube-cli"
+      "stats"
     ];
     brews = [
       "trippy"
