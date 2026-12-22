@@ -237,6 +237,7 @@ in
       gd = "git diff";
       gb = "git branch";
       glog = "git log --oneline --decorate --graph";
+      lg = "lazygit";
       # kubectl
       k = "kubectl";
     };
