@@ -248,6 +248,7 @@ in
 
   home.file = {
     ".inputrc".source = ./dotfiles/inputrc;
+    ".claude/statusline-command.sh".source = ./dotfiles/claude/statusline-command.sh;
     ".pi/agent/extensions/footer.ts".source = ./dotfiles/pi/footer.ts;
     "Library/Application Support/Cursor/User/keybindings.json" = {
       source = ./dotfiles/cursor/keybindings.json;
