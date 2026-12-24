@@ -2,4 +2,3 @@ result
 *.log
 .DS_Store
 .claude/
-.pi/

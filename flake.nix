@@ -20,9 +20,6 @@
 
     # Devbox
     devbox.url = "github:jetify-com/devbox/latest";
-
-    # Pi coding agent (earendil-works/pi), installed via nix instead of Homebrew
-    pi.url = "github:earendil-works/pi";
   };
   outputs =
     {
@@ -31,7 +28,6 @@
       darwin,
       lazyvim,
       devbox,
-      pi,
       ...
     }:
     let
@@ -55,7 +51,6 @@
                 inherit
                   lazyvim
                   devbox
-                  pi
                   hostname
                   ;
               };
