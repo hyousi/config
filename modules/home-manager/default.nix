@@ -58,6 +58,7 @@ in
     nixfmt # https://github.com/NixOS/nixfmt — pkgs.nixfmt, not nixfmt-classic
     just # task runner for the repo's justfile
     lazygit # terminal UI for git
+    rtk # CLI proxy that compresses command output for LLM agents
     rex # CLI for the Rex app, wrapped from its app bundle
   ];
 
