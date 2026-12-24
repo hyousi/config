@@ -69,7 +69,31 @@ in
 
   programs.lazyvim = {
     enable = true;
+    # conform 内置的 oxfmt 会从文件目录向上找 node_modules/.bin/oxfmt，
+    # 找不到时才回退到 PATH 里的全局 oxfmt（见下方 extraPackages）。
+    # 这里启用的文件类型与 LazyVim 的 lang.typescript.oxc extra 一致。
     plugins = {
+      formatting = ''
+        return {
+          "stevearc/conform.nvim",
+          opts = {
+            formatters_by_ft = {
+              astro = { "oxfmt" },
+              css = { "oxfmt" },
+              graphql = { "oxfmt" },
+              javascript = { "oxfmt" },
+              javascriptreact = { "oxfmt" },
+              json = { "oxfmt" },
+              jsonc = { "oxfmt" },
+              scss = { "oxfmt" },
+              svelte = { "oxfmt" },
+              typescript = { "oxfmt" },
+              typescriptreact = { "oxfmt" },
+              vue = { "oxfmt" },
+            },
+          },
+        }
+      '';
       neo-tree = ''
         return {
           "nvim-neo-tree/neo-tree.nvim",
@@ -83,8 +107,13 @@ in
         }
       '';
     };
+    # 格式化统一交给 oxfmt；eslint 只负责诊断
+    config.options = ''
+      vim.g.lazyvim_eslint_auto_format = false
+    '';
     extras = {
       editor.neo-tree.enable = true;
+      linting.eslint.enable = true; # 不装全局 eslint，LSP 自动用项目 node_modules 里的版本
       lang.nix = {
         enable = true;
         installDependencies = true;
@@ -98,9 +127,28 @@ in
         enable = true;
         installDependencies = true;
       };
+      lang.json = {
+        enable = true;
+        installDependencies = true;
+      };
+      lang.yaml = {
+        enable = true;
+        installDependencies = true;
+      };
+      lang.docker = {
+        enable = true;
+        installDependencies = true;
+      };
+      # lazyvim-nix 对 lang.tailwind 的依赖映射装的是 tailwindcss CLI 而不是
+      # language server，所以这里由 extraPackages 显式提供
+      lang.tailwind.enable = true;
       lang.svelte.enable = true;
       lang.markdown.enable = true;
     };
+    extraPackages = with pkgs; [
+      oxfmt # 项目里没有 node_modules/.bin/oxfmt 时的全局回退
+      tailwindcss-language-server
+    ];
   };
 
   programs.aerospace = {
