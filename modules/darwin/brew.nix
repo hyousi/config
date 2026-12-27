@@ -35,6 +35,7 @@ in
       "cursor-cli"
       "jordanbaird-ice"
       "raycast"
+      "rex-app"
       "orbstack"
       "logi-options+"
       "mos"
