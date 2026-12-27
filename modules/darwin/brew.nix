@@ -44,6 +44,7 @@ in
       "otty"
       "sonarqube-cli"
       "stats"
+      "zed"
     ];
     brews = [
       "trippy"
