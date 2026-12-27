@@ -302,6 +302,12 @@ in
       source = ./dotfiles/cursor/keybindings.json;
       force = true;
     };
+    # lazygit 在 macOS 上从 Application Support 读配置；目录里已有一个空的
+    # config.yml，所以用 force 覆盖成指向 nix store 的软链。
+    "Library/Application Support/lazygit/config.yml" = {
+      source = ./dotfiles/lazygit/config.yml;
+      force = true;
+    };
   };
 
   # otty manages its own config.toml at runtime (theme/font changes made in
