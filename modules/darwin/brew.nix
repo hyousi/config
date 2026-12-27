@@ -41,7 +41,6 @@ in
       "mos"
       "mono-mdk"
       "obsidian"
-      "otty"
       "sonarqube-cli"
       "stats"
       "zed"
