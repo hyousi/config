@@ -33,7 +33,7 @@ in
       "pixelsnap"
       "grok-build-app"
       "cursor-cli"
-      "jordanbaird-ice"
+      "thaw"
       "raycast"
       "rex-app"
       "orbstack"
